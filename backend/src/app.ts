@@ -12,17 +12,19 @@ const app = express();
 const rawOrigin = process.env.CORS_ORIGIN ?? "";
 const allowedOrigins = rawOrigin.split(",").map((o) => o.trim()).filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow server-to-server requests (no origin header)
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) return callback(null, true);
-      callback(new Error(`CORS: origin '${origin}' not allowed`));
-    },
-    credentials: true,
-  })
-);
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    // Allow server-to-server requests (no origin header)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error(`CORS: origin '${origin}' not allowed`));
+  },
+  credentials: true,
+};
+
+// Handle OPTIONS preflight for all routes first
+app.options("*", cors(corsOptions));
+app.use(cors(corsOptions));
 
 // Body parsing
 app.use(express.json());
