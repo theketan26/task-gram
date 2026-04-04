@@ -23,6 +23,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Taskgram — Beautiful Task Management",
   description: "A glassmorphic task management app built with Next.js",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

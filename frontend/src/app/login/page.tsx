@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
-import { Sparkles, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import GlassCard from "@/components/ui/GlassCard";
 import Input from "@/components/ui/Input";
 import { Spinner } from "@/components/ui/AnimatedIcons";
@@ -54,9 +54,7 @@ export default function LoginPage() {
       >
         {/* Logo */}
         <div className="flex items-center justify-center gap-2.5 mb-8">
-          <div className="w-10 h-10 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-teal-900/30">
-            <Sparkles className="w-5 h-5 text-white" strokeWidth={1.8} />
-          </div>
+          <img src="/logo.png" alt="Taskgram" className="w-10 h-10 object-contain" />
           <span className="font-sora text-2xl font-bold text-primary-text">
             Taskgram
           </span>

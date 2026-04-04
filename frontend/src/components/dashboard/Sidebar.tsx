@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
-  Sparkles,
   AlertTriangle,
   Users,
   Settings,
@@ -58,9 +57,7 @@ export default function Sidebar() {
         {/* Logo */}
         <motion.div variants={itemVariants} className="px-2 pt-2 pb-1">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-teal-900/30">
-              <Sparkles className="w-5 h-5 text-white" strokeWidth={1.8} />
-            </div>
+            <img src="/logo.png" alt="Taskgram" className="w-9 h-9 object-contain" />
             <div>
               <span className="font-sora text-lg font-bold tracking-tight text-primary-text">
                 Task
