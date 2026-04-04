@@ -28,7 +28,7 @@ export function decodeJwtPayload(
 ): { sub: string; email: string; username: string } | null {
   try {
     const b64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(atob(b64)) as { sub: string; email: string };
+    return JSON.parse(atob(b64)) as { sub: string; email: string; username: string };
   } catch {
     return null;
   }
