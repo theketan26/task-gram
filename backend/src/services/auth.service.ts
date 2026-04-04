@@ -19,6 +19,7 @@ export interface TokenPair {
 export interface JwtPayload {
   sub: string;
   email: string;
+  username: string;
   iat?: number;
   exp?: number;
 }
@@ -69,7 +70,7 @@ export async function loginUser(input: LoginInput): Promise<TokenPair> {
     throw Object.assign(new Error("Invalid credentials"), { code: "UNAUTHORIZED" });
   }
 
-  const payload: Omit<JwtPayload, "iat" | "exp"> = { sub: user.id, email: user.email };
+  const payload: Omit<JwtPayload, "iat" | "exp"> = { sub: user.id, email: user.email, username: user.username };
   return {
     accessToken: signAccessToken(payload),
     refreshToken: signRefreshToken(payload),
@@ -85,7 +86,7 @@ export function refreshTokens(refreshToken: string): TokenPair {
     throw Object.assign(new Error("Invalid or expired refresh token"), { code: "UNAUTHORIZED" });
   }
 
-  const payload: Omit<JwtPayload, "iat" | "exp"> = { sub: decoded.sub, email: decoded.email };
+  const payload: Omit<JwtPayload, "iat" | "exp"> = { sub: decoded.sub, email: decoded.email, username: decoded.username };
   return {
     accessToken: signAccessToken(payload),
     refreshToken: signRefreshToken(payload),

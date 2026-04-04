@@ -69,13 +69,11 @@ export function useAuth() {
       // Backend returns only { accessToken }
       const { accessToken } = await authApi.login({ email, password });
 
-      // Decode payload to get id + email; username isn't in the JWT
-      // so fall back to the email prefix
       const payload = decodeJwtPayload(accessToken);
       const user: User = {
         id: payload?.sub ?? "",
         email: payload?.email ?? email,
-        username: payload?.email?.split("@")[0] ?? email,
+        username: payload?.username ?? email.split("@")[0],
         createdAt: new Date().toISOString(),
       };
 

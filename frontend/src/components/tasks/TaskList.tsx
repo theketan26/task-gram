@@ -47,13 +47,13 @@ export default function TaskList() {
       {/* Search + filter bar */}
       <GlassCard intensity="sm" className="p-3 flex items-center gap-3">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#134e4a]/40" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-text/40" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tasks…"
-            className="w-full bg-transparent pl-9 pr-4 py-1.5 text-sm font-dm text-[#134e4a] placeholder:text-[#134e4a]/35 focus:outline-none"
+            className="w-full bg-transparent pl-9 pr-4 py-1.5 text-sm font-dm text-primary-text placeholder:text-primary-text/35 focus:outline-none"
           />
         </div>
         <button
@@ -61,8 +61,8 @@ export default function TaskList() {
           className={cn(
             "p-2 rounded-xl transition-colors duration-200",
             showFilters
-              ? "bg-[#134e4a] text-white"
-              : "text-[#134e4a]/50 hover:bg-[#134e4a]/8 hover:text-[#134e4a]"
+              ? "bg-brand text-white"
+              : "text-primary-text/50 hover:bg-brand/8 hover:text-primary-text"
           )}
         >
           <SlidersHorizontal className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function TaskList() {
             className="overflow-hidden"
           >
             <GlassCard intensity="sm" className="px-4 py-3 flex items-center gap-3">
-              <span className="font-dm text-xs font-semibold text-[#134e4a]/50 uppercase tracking-widest">
+              <span className="font-dm text-xs font-semibold text-primary-text/50 uppercase tracking-widest">
                 Priority
               </span>
               <div className="flex gap-2">
@@ -98,8 +98,8 @@ export default function TaskList() {
                       "px-3 py-1 rounded-full text-xs font-dm font-semibold transition-all duration-150",
                       (opt.value === "all" && !filters.priority) ||
                         filters.priority === opt.value
-                        ? "bg-[#134e4a] text-white"
-                        : "bg-white/40 text-[#134e4a]/60 hover:bg-white/70 hover:text-[#134e4a]"
+                        ? "bg-brand text-white"
+                        : "bg-white/40 text-primary-text/60 hover:bg-white/70 hover:text-primary-text"
                     )}
                   >
                     {opt.label}
@@ -121,13 +121,13 @@ export default function TaskList() {
               "relative px-4 py-1.5 rounded-xl text-xs font-dm font-semibold transition-all duration-200",
               filters.status === tab.value
                 ? "text-white"
-                : "text-[#134e4a]/60 bg-white/30 hover:bg-white/60 hover:text-[#134e4a]"
+                : "text-primary-text/60 bg-white/30 hover:bg-white/60 hover:text-primary-text"
             )}
           >
             {filters.status === tab.value && (
               <motion.span
                 layoutId="active-tab"
-                className="absolute inset-0 bg-[#134e4a] rounded-xl"
+                className="absolute inset-0 bg-brand rounded-xl"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />
             )}
@@ -135,7 +135,7 @@ export default function TaskList() {
           </button>
         ))}
         {data?.meta && (
-          <span className="ml-auto font-dm text-xs text-[#134e4a]/40 self-center">
+          <span className="ml-auto font-dm text-xs text-primary-text/40 self-center">
             {data.meta.total} task{data.meta.total !== 1 ? "s" : ""}
           </span>
         )}
@@ -184,10 +184,10 @@ export default function TaskList() {
             transition={{ delay: 0.1 }}
           >
             <GlassCard className="p-10 text-center">
-              <p className="font-sora text-2xl font-bold text-[#134e4a]/20 mb-1">
+              <p className="font-sora text-2xl font-bold text-primary-text/20 mb-1">
                 ✓
               </p>
-              <p className="font-dm text-sm text-[#134e4a]/50">
+              <p className="font-dm text-sm text-primary-text/50">
                 {search
                   ? "No tasks match your search"
                   : "No tasks yet — add one above!"}

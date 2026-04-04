@@ -25,7 +25,7 @@ export function deleteCookie(name: string) {
 // Decode a JWT payload without verification (client-side only)
 export function decodeJwtPayload(
   token: string
-): { sub: string; email: string } | null {
+): { sub: string; email: string; username: string } | null {
   try {
     const b64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
     return JSON.parse(atob(b64)) as { sub: string; email: string };

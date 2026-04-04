@@ -1,7 +1,24 @@
 import type { Metadata } from "next";
+import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import QueryProvider from "@/components/providers/QueryProvider";
 import "./globals.css";
+
+// Body font — Poppins replaces DM Sans
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+// Heading font — Plus Jakarta Sans replaces Sora
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sora",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Taskgram — Beautiful Task Management",
@@ -15,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body className={`antialiased ${poppins.variable} ${plusJakartaSans.variable}`}>
         <QueryProvider>
           {children}
           <Toaster
@@ -24,9 +41,9 @@ export default function RootLayout({
             richColors={false}
             toastOptions={{
               classNames: {
-                toast: "font-dm text-sm text-[#134e4a]",
+                toast: "font-dm text-sm text-primary-text",
                 title: "font-sora font-semibold",
-                description: "text-[#134e4a]/60",
+                description: "text-primary-text/60",
               },
             }}
           />

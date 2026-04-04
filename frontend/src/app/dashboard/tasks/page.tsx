@@ -23,11 +23,11 @@ export default function TasksPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#e0f2f1] via-[#f3e5f5] to-[#e8f5e9] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-page-from via-page-via to-page-to flex items-center justify-center">
         <motion.div
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="font-sora text-[#134e4a]/50 text-sm"
+          className="font-sora text-primary-text/50 text-sm"
         >
           Loading…
         </motion.div>
@@ -38,7 +38,7 @@ export default function TasksPage() {
   if (!isAuthenticated) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#e0f2f1] via-[#f3e5f5] to-[#e8f5e9]">
+    <div className="min-h-screen bg-gradient-to-br from-page-from via-page-via to-page-to">
       <div
         className="pointer-events-none fixed top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
         style={{ background: "radial-gradient(circle, #99f6e4 0%, transparent 70%)" }}
@@ -63,10 +63,10 @@ export default function TasksPage() {
               className="px-5 py-3.5 flex items-center justify-between"
             >
               <div>
-                <p className="font-dm text-xs text-[#134e4a]/50">
+                <p className="font-dm text-xs text-primary-text/50">
                   Task Management
                 </p>
-                <h1 className="font-sora text-lg font-bold text-[#134e4a] leading-tight">
+                <h1 className="font-sora text-lg font-bold text-primary-text leading-tight">
                   All Tasks
                 </h1>
               </div>
@@ -74,7 +74,7 @@ export default function TasksPage() {
               <motion.button
                 onClick={() => setModalOpen(true)}
                 whileTap={{ scale: 0.96 }}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl font-dm font-semibold text-sm bg-[#134e4a] text-white shadow-md shadow-teal-900/20 hover:bg-[#0d3d3a] transition-colors duration-200"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl font-dm font-semibold text-sm bg-brand text-white shadow-md shadow-teal-900/20 hover:bg-brand-dark transition-colors duration-200"
               >
                 <AnimatedPlusIcon className="text-white" />
                 New Task

@@ -26,11 +26,11 @@ export default function DashboardPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#e0f2f1] via-[#f3e5f5] to-[#e8f5e9] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-page-from via-page-via to-page-to flex items-center justify-center">
         <motion.div
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="font-sora text-[#134e4a]/50 text-sm"
+          className="font-sora text-primary-text/50 text-sm"
         >
           Loading…
         </motion.div>
@@ -41,7 +41,7 @@ export default function DashboardPage() {
   if (!isAuthenticated) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#e0f2f1] via-[#f3e5f5] to-[#e8f5e9]">
+    <div className="min-h-screen bg-gradient-to-br from-page-from via-page-via to-page-to">
       {/* Decorative blobs */}
       <div
         className="pointer-events-none fixed top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
@@ -63,11 +63,11 @@ export default function DashboardPage() {
             transition={{ type: "spring", stiffness: 280, damping: 24, delay: 0.1 }}
           >
             <GlassCard intensity="sm" className="px-5 py-3.5 flex items-center justify-between">
-              <div>
-                <p className="font-dm text-xs text-[#134e4a]/50">
+              <div className="space-y-2">
+                <p className="font-dm text-xs text-primary-text/50">
                   {format(new Date(), "EEEE, MMMM d")}
                 </p>
-                <h1 className="font-sora text-lg font-bold text-[#134e4a] leading-tight">
+                <h1 className="font-sora text-lg font-bold text-primary-text leading-tight">
                   {user
                     ? `Good ${getGreeting()}, ${user.username}`
                     : "Dashboard"}
@@ -75,7 +75,7 @@ export default function DashboardPage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <button className="p-2 rounded-xl text-[#134e4a]/50 hover:bg-[#134e4a]/8 hover:text-[#134e4a] transition-all duration-200">
+                <button className="p-2 rounded-xl text-primary-text/50 hover:bg-brand/8 hover:text-primary-text transition-all duration-200">
                   <Bell className="w-4 h-4" strokeWidth={1.8} />
                 </button>
 
@@ -83,7 +83,7 @@ export default function DashboardPage() {
                   onClick={() => setModalOpen(true)}
                   whileHover="hover"
                   whileTap={{ scale: 0.96 }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-dm font-semibold text-sm bg-[#134e4a] text-white shadow-md shadow-teal-900/20 hover:bg-[#0d3d3a] transition-colors duration-200"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-dm font-semibold text-sm bg-brand text-white shadow-md shadow-teal-900/20 hover:bg-brand-dark transition-colors duration-200"
                 >
                   <AnimatedPlusIcon className="text-white" />
                   New Task
@@ -92,7 +92,7 @@ export default function DashboardPage() {
             </GlassCard>
           </motion.div>
 
-          {/* Stats — self-contained, fetches its own accurate counts */}
+          {/* Stats */}
           <StatsGrid />
 
           {/* Task section header */}
@@ -103,14 +103,14 @@ export default function DashboardPage() {
             className="flex items-center justify-between"
           >
             <div>
-              <h2 className="font-sora font-bold text-[#134e4a]">My Tasks</h2>
-              <p className="font-dm text-xs text-[#134e4a]/50 mt-0.5">
+              <h2 className="font-sora font-bold text-primary-text">My Tasks</h2>
+              <p className="font-dm text-xs text-primary-text/50 mt-0.5">
                 Manage and track your work
               </p>
             </div>
             <button
               onClick={() => setModalOpen(true)}
-              className="font-dm text-xs font-semibold text-[#134e4a]/50 hover:text-[#134e4a] transition-colors duration-200 flex items-center gap-1"
+              className="font-dm text-xs font-semibold text-primary-text/50 hover:text-primary-text transition-colors duration-200 flex items-center gap-1"
             >
               <AnimatedPlusIcon className="text-current" />
               Add task
@@ -134,7 +134,7 @@ export default function DashboardPage() {
 
 function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "morning";
-  if (hour < 17) return "afternoon";
-  return "evening";
+  if (hour < 12) return "Morning";
+  if (hour < 17) return "Afternoon";
+  return "Evening";
 }

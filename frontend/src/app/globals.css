@@ -1,12 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-sora: "Sora", sans-serif;
-  --font-dm-sans: "DM Sans", sans-serif;
+  /* These are overridden by next/font CSS variables on <body> */
+  --font-sora: "Plus Jakarta Sans", sans-serif;
+  --font-dm-sans: "Poppins", sans-serif;
   --color-brand: #134e4a;
   --color-brand-light: #0d9488;
 }

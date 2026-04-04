@@ -8,6 +8,7 @@ import { z } from "zod";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import GlassCard from "@/components/ui/GlassCard";
+import Input from "@/components/ui/Input";
 import { AnimatedPlusIcon, Spinner } from "@/components/ui/AnimatedIcons";
 import { useCreateTask } from "@/hooks/useTasks";
 import { cn } from "@/lib/utils";
@@ -28,9 +29,11 @@ interface NewTaskModalProps {
 }
 
 const labelCls =
-  "block font-dm text-xs font-semibold text-[#134e4a]/60 uppercase tracking-widest mb-1.5";
-const inputCls =
-  "w-full bg-white/50 border border-white/40 rounded-xl px-4 py-2.5 text-sm font-dm text-[#134e4a] placeholder:text-[#134e4a]/35 focus:outline-none focus:ring-2 focus:ring-[#134e4a]/20 focus:border-[#134e4a]/30 transition-all duration-200";
+  "block font-dm text-xs font-semibold text-primary-text/60 uppercase tracking-widest mb-1.5";
+const selectCls =
+  "w-full bg-white/60 border border-brand/20 rounded-xl px-4 py-2.5 text-sm font-dm text-primary-text focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 transition-all duration-200";
+const textareaCls =
+  "w-full bg-white/60 border border-brand/20 rounded-xl px-4 py-3 text-sm font-dm text-primary-text placeholder:text-primary-text/35 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 transition-all duration-200 resize-none";
 const errorCls = "mt-1 text-xs font-dm text-rose-500";
 
 export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
@@ -84,7 +87,7 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#134e4a]/10 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-brand/10 backdrop-blur-sm"
             onClick={onClose}
           />
 
@@ -101,18 +104,18 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
               className="w-full max-w-lg pointer-events-auto"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-[#134e4a]/8">
+              <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand/8">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 rounded-lg bg-[#134e4a]/8">
-                    <AnimatedPlusIcon className="text-[#134e4a]" />
+                  <div className="p-1.5 rounded-lg bg-brand/8">
+                    <AnimatedPlusIcon className="text-primary-text" />
                   </div>
-                  <h2 className="font-sora font-bold text-[#134e4a]">
+                  <h2 className="font-sora font-bold text-primary-text">
                     New Task
                   </h2>
                 </div>
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-xl text-[#134e4a]/40 hover:text-[#134e4a] hover:bg-[#134e4a]/8 transition-all duration-200"
+                  className="p-1.5 rounded-xl text-primary-text/40 hover:text-primary-text hover:bg-brand/8 transition-all duration-200"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -123,10 +126,10 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                 {/* Title */}
                 <div>
                   <label className={labelCls}>Title *</label>
-                  <input
+                  <Input
                     {...register("title")}
                     placeholder="What needs to be done?"
-                    className={cn(inputCls, errors.title && "border-rose-300 focus:ring-rose-200")}
+                    className={cn(errors.title && "border-rose-300 focus:ring-rose-200")}
                     autoFocus
                   />
                   {errors.title && (
@@ -141,7 +144,7 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                     {...register("description")}
                     placeholder="Optional details…"
                     rows={2}
-                    className={cn(inputCls, "resize-none")}
+                    className={textareaCls}
                   />
                   {errors.description && (
                     <p className={errorCls}>{errors.description.message}</p>
@@ -152,7 +155,7 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className={labelCls}>Priority</label>
-                    <select {...register("priority")} className={inputCls}>
+                    <select {...register("priority")} className={selectCls}>
                       <option value="LOW">Low</option>
                       <option value="MEDIUM">Medium</option>
                       <option value="HIGH">High</option>
@@ -160,7 +163,7 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                   </div>
                   <div>
                     <label className={labelCls}>Status</label>
-                    <select {...register("status")} className={inputCls}>
+                    <select {...register("status")} className={selectCls}>
                       <option value="TODO">To Do</option>
                       <option value="IN_PROGRESS">In Progress</option>
                     </select>
@@ -170,20 +173,20 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                 {/* Due date */}
                 <div>
                   <label className={labelCls}>Due Date</label>
-                  <input
+                  <Input
                     {...register("dueDate")}
                     type="date"
-                    className={inputCls}
+                    className="py-2.5"
                     min={new Date().toISOString().split("T")[0]}
                   />
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#134e4a]/8">
+                <div className="flex items-center justify-end gap-3 pt-2 border-t border-brand/8">
                   <button
                     type="button"
                     onClick={() => { reset(); onClose(); }}
-                    className="px-4 py-2 rounded-xl text-sm font-dm font-medium text-[#134e4a]/60 hover:bg-[#134e4a]/8 hover:text-[#134e4a] transition-all duration-200"
+                    className="px-4 py-2 rounded-xl text-sm font-dm font-medium text-primary-text/60 hover:bg-brand/8 hover:text-primary-text transition-all duration-200"
                   >
                     Cancel
                   </button>
@@ -192,7 +195,7 @@ export default function NewTaskModal({ open, onClose }: NewTaskModalProps) {
                     disabled={isSubmitting}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-dm font-semibold bg-[#134e4a] text-white shadow-md shadow-teal-900/20 hover:bg-[#0d3d3a] disabled:opacity-60 transition-colors duration-200"
+                    className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-dm font-semibold bg-brand text-white shadow-md shadow-teal-900/20 hover:bg-brand-dark disabled:opacity-60 transition-colors duration-200"
                   >
                     {isSubmitting ? (
                       <>

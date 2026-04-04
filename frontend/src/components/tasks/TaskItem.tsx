@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { CalendarDays } from "lucide-react";
 import { toast } from "sonner";
 import GlassCard from "@/components/ui/GlassCard";
 import {
@@ -19,8 +19,6 @@ import {
 } from "@/lib/utils";
 import type { Task, TaskStatus } from "@/types";
 
-const statusOrder: TaskStatus[] = ["TODO", "IN_PROGRESS", "DONE"];
-
 interface TaskItemProps {
   task: Task;
 }
@@ -28,8 +26,6 @@ interface TaskItemProps {
 export default function TaskItem({ task }: TaskItemProps) {
   const [trashHovered, setTrashHovered] = useState(false);
   const [isToggling, setIsToggling] = useState(false);
-  const [statusOpen, setStatusOpen] = useState(false);
-  const statusRef = useRef<HTMLDivElement>(null);
 
   const toggleTask = useToggleTask();
   const deleteTask = useDeleteTask();
@@ -40,18 +36,6 @@ export default function TaskItem({ task }: TaskItemProps) {
   const status = statusConfig[task.status];
   const dueLabel = formatDueDate(task.dueDate);
   const duePast = isDueDatePast(task.dueDate) && !isDone;
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    if (!statusOpen) return;
-    const handler = (e: MouseEvent) => {
-      if (statusRef.current && !statusRef.current.contains(e.target as Node)) {
-        setStatusOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [statusOpen]);
 
   const handleToggle = async () => {
     setIsToggling(true);
@@ -68,7 +52,6 @@ export default function TaskItem({ task }: TaskItemProps) {
   };
 
   const handleStatusChange = async (newStatus: TaskStatus) => {
-    setStatusOpen(false);
     if (newStatus === task.status) return;
     try {
       await updateTask.mutateAsync({ id: task.id, data: { status: newStatus } });
@@ -88,6 +71,24 @@ export default function TaskItem({ task }: TaskItemProps) {
       toast.error("Failed to delete task");
     }
   };
+
+  // Action button 1: toggle between IN_PROGRESS and TODO
+  const inProgressLabel =
+    task.status === "IN_PROGRESS" ? "→ TODO" : "→ In Progress";
+  const inProgressTarget: TaskStatus =
+    task.status === "IN_PROGRESS" ? "TODO" : "IN_PROGRESS";
+  const inProgressCls =
+    task.status === "IN_PROGRESS"
+      ? "bg-slate-100/80 text-slate-600 hover:bg-slate-200/80"
+      : "bg-violet-100/80 text-violet-700 hover:bg-violet-200/80";
+
+  // Action button 2: toggle between DONE and TODO
+  const doneLabel = task.status === "DONE" ? "→ TODO" : "→ Done";
+  const doneTarget: TaskStatus = task.status === "DONE" ? "TODO" : "DONE";
+  const doneCls =
+    task.status === "DONE"
+      ? "bg-slate-100/80 text-slate-600 hover:bg-slate-200/80"
+      : "bg-emerald-100/80 text-emerald-700 hover:bg-emerald-200/80";
 
   return (
     <GlassCard
@@ -116,14 +117,14 @@ export default function TaskItem({ task }: TaskItemProps) {
           <div className="min-w-0">
             <p
               className={cn(
-                "font-sora font-semibold text-sm text-[#134e4a] truncate leading-snug",
-                isDone && "line-through text-[#134e4a]/50"
+                "font-sora font-semibold text-sm text-primary-text truncate leading-snug",
+                isDone && "line-through text-primary-text/50"
               )}
             >
               {task.title}
             </p>
             {task.description && (
-              <p className="font-dm text-xs text-[#134e4a]/55 mt-0.5 line-clamp-1">
+              <p className="font-dm text-xs text-primary-text/55 mt-0.5 line-clamp-1">
                 {task.description}
               </p>
             )}
@@ -135,19 +136,19 @@ export default function TaskItem({ task }: TaskItemProps) {
             disabled={deleteTask.isPending}
             onMouseEnter={() => setTrashHovered(true)}
             onMouseLeave={() => setTrashHovered(false)}
-            className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#134e4a]/30 hover:text-rose-500 p-1 -m-1 rounded-lg hover:bg-rose-50/60"
+            className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-primary-text/30 hover:text-rose-500 p-1 -m-1 rounded-lg hover:bg-rose-50/60"
             aria-label="Delete task"
           >
             <AnimatedTrashIcon hovered={trashHovered} />
           </button>
         </div>
 
-        {/* Badges row */}
+        {/* Badges + action buttons row */}
         <div className="flex items-center flex-wrap gap-2 mt-2.5">
           {/* Priority badge */}
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold font-dm",
+              "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold font-dm",
               priority.color
             )}
           >
@@ -155,65 +156,48 @@ export default function TaskItem({ task }: TaskItemProps) {
             {priority.label}
           </span>
 
-          {/* Status badge — clickable dropdown */}
-          <div ref={statusRef} className="relative">
-            <button
-              onClick={() => setStatusOpen((o) => !o)}
-              disabled={updateTask.isPending}
-              className={cn(
-                "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold font-dm transition-all duration-150 hover:brightness-95 active:scale-95",
-                status.color
-              )}
-              aria-label="Change status"
-            >
-              {status.label}
-              <motion.span
-                animate={{ rotate: statusOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <ChevronDown className="w-2.5 h-2.5" />
-              </motion.span>
-            </button>
+          {/* Current status badge (static display) */}
+          <span
+            className={cn(
+              "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold font-dm",
+              status.color
+            )}
+          >
+            {status.label}
+          </span>
 
-            <AnimatePresence>
-              {statusOpen && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.92, y: -4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.92, y: -4 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="absolute left-0 top-full mt-1.5 z-20 min-w-[130px] bg-white/90 backdrop-blur-xl border border-white/30 rounded-xl shadow-glass overflow-hidden"
-                >
-                  {statusOrder.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => handleStatusChange(s)}
-                      className={cn(
-                        "w-full flex items-center gap-2 px-3 py-2 text-left text-[11px] font-dm font-medium transition-colors duration-100 hover:bg-[#134e4a]/6",
-                        s === task.status
-                          ? "text-[#134e4a] font-semibold"
-                          : "text-[#134e4a]/60"
-                      )}
-                    >
-                      {s === task.status && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#134e4a] shrink-0" />
-                      )}
-                      <span className={s !== task.status ? "pl-3.5" : ""}>
-                        {statusConfig[s].label}
-                      </span>
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {/* Action button: In Progress toggle */}
+          <motion.button
+            onClick={() => handleStatusChange(inProgressTarget)}
+            disabled={updateTask.isPending}
+            whileTap={{ scale: 0.94 }}
+            className={cn(
+              "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold font-dm transition-colors duration-150",
+              inProgressCls
+            )}
+          >
+            {inProgressLabel}
+          </motion.button>
+
+          {/* Action button: Done toggle */}
+          <motion.button
+            onClick={() => handleStatusChange(doneTarget)}
+            disabled={updateTask.isPending}
+            whileTap={{ scale: 0.94 }}
+            className={cn(
+              "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold font-dm transition-colors duration-150",
+              doneCls
+            )}
+          >
+            {doneLabel}
+          </motion.button>
 
           {/* Due date */}
           {dueLabel && (
             <span
               className={cn(
-                "inline-flex items-center gap-1 text-[10px] font-dm font-medium",
-                duePast ? "text-rose-500" : "text-[#134e4a]/50"
+                "inline-flex items-center gap-1 text-xs font-dm font-medium",
+                duePast ? "text-rose-500" : "text-primary-text/50"
               )}
             >
               <CalendarDays className="w-3 h-3" />

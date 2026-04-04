@@ -9,18 +9,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Primary text / brand palette
+        "primary-text": "#134e4a",
+        brand: {
+          DEFAULT: "#134e4a",
+          dark: "#0d3d3a",
+          light: "#0d9488",
+          muted: "#5eead4",
+        },
         teal: {
           950: "#134e4a",
           900: "#134e4a",
         },
-        brand: {
-          DEFAULT: "#134e4a",
-          light: "#0d9488",
-          muted: "#5eead4",
-        },
+        // Page gradient colors
+        "page-from": "#e0f2f1",
+        "page-via": "#f3e5f5",
+        "page-to": "#e8f5e9",
       },
       fontFamily: {
+        // font-sora → Plus Jakarta Sans (headings)
         sora: ["var(--font-sora)", "sans-serif"],
+        // font-dm → Poppins (body)
         dm: ["var(--font-dm-sans)", "sans-serif"],
       },
       backdropBlur: {

@@ -27,12 +27,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// On 401, try to refresh once then redirect to /login
+// On 401, try to refresh once then redirect to /login.
+// Skip the refresh logic for auth endpoints — a 401 from /auth/login means
+// wrong credentials, not an expired token. Without this guard the interceptor
+// would fire, attempt a refresh, fail, and do a full page reload via
+// window.location.href which wipes the form state.
 api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const original = error.config;
-    if (error.response?.status === 401 && !original._retry) {
+    const isAuthRoute = (original?.url as string | undefined)?.includes("/auth/");
+    if (error.response?.status === 401 && !original._retry && !isAuthRoute) {
       original._retry = true;
       try {
         const { data } = await axios.post<{ accessToken: string }>(

@@ -47,7 +47,7 @@ function StatCard({
       <GlassCard hover className="p-5 flex flex-col gap-4">
         <div className="flex items-start justify-between">
           <div>
-            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-[#134e4a]/50 mb-1">
+            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-primary-text/50 mb-1">
               {label}
             </p>
             <p className={`font-sora text-4xl font-bold ${accent}`}>
@@ -60,14 +60,13 @@ function StatCard({
           </div>
           <div className={`p-3 rounded-2xl ${accentBg}`}>{icon}</div>
         </div>
-        <p className="font-dm text-xs text-[#134e4a]/50">{description}</p>
+        <p className="font-dm text-xs text-primary-text/50">{description}</p>
       </GlassCard>
     </motion.div>
   );
 }
 
 export default function StatsGrid() {
-  // Three lightweight queries — only meta.total matters, no task data needed
   const results = useQueries({
     queries: [
       {
@@ -106,9 +105,9 @@ export default function StatsGrid() {
         label="Total Tasks"
         value={total}
         icon={
-          <ListTodo className="w-6 h-6 text-[#134e4a]" strokeWidth={1.8} />
+          <ListTodo className="w-6 h-6 text-primary-text" strokeWidth={1.8} />
         }
-        accent="text-[#134e4a]"
+        accent="text-primary-text"
         accentBg="bg-teal-50/80"
         description="All tasks in your workspace"
         isLoading={isLoading}
