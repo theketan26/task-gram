@@ -23,7 +23,7 @@ const corsOptions: cors.CorsOptions = {
 };
 
 // Handle OPTIONS preflight for all routes first
-app.options("*", cors(corsOptions));
+app.options("/{*path}", cors(corsOptions));
 app.use(cors(corsOptions));
 
 // Body parsing
