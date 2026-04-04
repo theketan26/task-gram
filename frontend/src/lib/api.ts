@@ -12,8 +12,10 @@ import { getCookie, setCookie, deleteCookie } from "@/lib/cookies";
 const ACCESS_TOKEN_COOKIE = "accessToken";
 const ACCESS_TOKEN_MAX_AGE = 15 * 60; // 900 s
 
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: `${BASE_URL}`,
   withCredentials: true, // sends the HttpOnly refreshToken cookie automatically
   headers: { "Content-Type": "application/json" },
 });
@@ -41,7 +43,7 @@ api.interceptors.response.use(
       original._retry = true;
       try {
         const { data } = await axios.post<{ accessToken: string }>(
-          "/api/auth/refresh",
+          `${BASE_URL}/auth/refresh`,
           {},
           { withCredentials: true }
         );
