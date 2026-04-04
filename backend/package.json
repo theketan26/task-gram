@@ -1,6 +1,6 @@
 {
   "name": "backend",
-  "version": "1.0.0",
+  "version": "init",
   "description": "Task Management System – Backend API",
   "main": "dist/server.js",
   "scripts": {
