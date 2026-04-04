@@ -67,10 +67,11 @@ export function useDeleteTask() {
       qc.setQueriesData({ queryKey: taskKeys.lists() }, (old: unknown) => {
         if (!old || typeof old !== "object") return old;
         const resp = old as { data: Task[]; meta: { total: number } };
+        const taskInData = resp.data.some((t) => t.id === id);
         return {
           ...resp,
           data: resp.data.filter((t) => t.id !== id),
-          meta: { ...resp.meta, total: resp.meta.total - 1 },
+          meta: { ...resp.meta, total: taskInData ? resp.meta.total - 1 : resp.meta.total },
         };
       });
       return { snapshot };

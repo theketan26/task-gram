@@ -10,6 +10,8 @@ import {
   LogOut,
   Sparkles,
   AlertTriangle,
+  Users,
+  Settings,
 } from "lucide-react";
 import { SidebarIcon } from "@/components/ui/AnimatedIcons";
 import GlassCard from "@/components/ui/GlassCard";
@@ -19,6 +21,11 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "All Tasks", href: "/dashboard/tasks", icon: ListChecks },
+];
+
+const comingSoonItems = [
+  { label: "Teams", icon: Users },
+  { label: "Settings", icon: Settings },
 ];
 
 const containerVariants = {
@@ -46,7 +53,7 @@ export default function Sidebar() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="w-64 shrink-0 h-screen sticky top-0 flex flex-col gap-4 p-4"
+        className="w-64 shrink-0 h-screen sticky top-0 flex flex-col gap-4 p-4 z-10"
       >
         {/* Logo */}
         <motion.div variants={itemVariants} className="px-2 pt-2 pb-1">
@@ -96,6 +103,26 @@ export default function Sidebar() {
               </motion.div>
             );
           })}
+          {/* Divider */}
+          <div className="my-1 border-t border-brand/8" />
+
+          {/* Coming soon items */}
+          {comingSoonItems.map((item) => (
+            <motion.div key={item.label} variants={itemVariants} className="relative group/soon">
+              <div
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-dm font-medium text-sm text-primary-text/25 cursor-not-allowed select-none"
+              >
+                <item.icon className="w-4 h-4 shrink-0" strokeWidth={1.8} />
+                {item.label}
+                <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-primary-text/5 text-primary-text/30">
+                  Soon
+                </span>
+              </div>
+              <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-gray-900/90 text-white text-xs font-dm rounded-lg opacity-0 group-hover/soon:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none z-50">
+                Coming soon
+              </div>
+            </motion.div>
+          ))}
         </GlassCard>
 
         {/* User + Logout */}

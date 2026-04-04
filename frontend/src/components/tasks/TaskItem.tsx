@@ -9,7 +9,7 @@ import {
   AnimatedCheckIcon,
   AnimatedTrashIcon,
 } from "@/components/ui/AnimatedIcons";
-import { useToggleTask, useDeleteTask, useUpdateTask } from "@/hooks/useTasks";
+import { useToggleTask, useUpdateTask } from "@/hooks/useTasks";
 import {
   cn,
   formatDueDate,
@@ -21,14 +21,14 @@ import type { Task, TaskStatus } from "@/types";
 
 interface TaskItemProps {
   task: Task;
+  onDeleteRequest: (task: Task) => void;
 }
 
-export default function TaskItem({ task }: TaskItemProps) {
+export default function TaskItem({ task, onDeleteRequest }: TaskItemProps) {
   const [trashHovered, setTrashHovered] = useState(false);
   const [isToggling, setIsToggling] = useState(false);
 
   const toggleTask = useToggleTask();
-  const deleteTask = useDeleteTask();
   const updateTask = useUpdateTask();
 
   const isDone = task.status === "DONE";
@@ -63,13 +63,8 @@ export default function TaskItem({ task }: TaskItemProps) {
     }
   };
 
-  const handleDelete = async () => {
-    try {
-      await deleteTask.mutateAsync(task.id);
-      toast.success("Task deleted", { description: task.title });
-    } catch {
-      toast.error("Failed to delete task");
-    }
+  const handleDelete = () => {
+    onDeleteRequest(task);
   };
 
   // Action button 1: toggle between IN_PROGRESS and TODO
@@ -90,11 +85,22 @@ export default function TaskItem({ task }: TaskItemProps) {
       ? "bg-slate-100/80 text-slate-600 hover:bg-slate-200/80"
       : "bg-emerald-100/80 text-emerald-700 hover:bg-emerald-200/80";
 
+  const cardAccent = isDone
+    ? ""
+    : duePast
+    ? "bg-rose-500/[0.05] border border-rose-300/20"
+    : task.priority === "HIGH"
+    ? "bg-rose-500/[0.03]"
+    : task.priority === "MEDIUM"
+    ? "bg-amber-500/[0.03]"
+    : "bg-sky-500/[0.03]";
+
   return (
     <GlassCard
       intensity="md"
       className={cn(
         "group flex items-start gap-4 p-4 transition-opacity duration-300",
+        cardAccent,
         isDone && "opacity-60"
       )}
     >
@@ -133,7 +139,6 @@ export default function TaskItem({ task }: TaskItemProps) {
           {/* Delete button — visible on hover */}
           <button
             onClick={handleDelete}
-            disabled={deleteTask.isPending}
             onMouseEnter={() => setTrashHovered(true)}
             onMouseLeave={() => setTrashHovered(false)}
             className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-primary-text/30 hover:text-rose-500 p-1 -m-1 rounded-lg hover:bg-rose-50/60"

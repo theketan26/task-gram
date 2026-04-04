@@ -9,6 +9,7 @@ import {
   deleteCookie,
   decodeJwtPayload,
 } from "@/lib/cookies";
+import { queryClient } from "@/lib/queryClient";
 import type { User } from "@/types";
 
 // Access token cookie expires with the backend's 15-min window
@@ -111,6 +112,7 @@ export function useAuth() {
       await authApi.logout();
     } finally {
       clearSession();
+      queryClient.clear();
       setState({ user: null, isLoading: false, isAuthenticated: false });
       router.push("/login");
     }

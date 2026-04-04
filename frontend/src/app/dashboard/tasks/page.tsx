@@ -62,7 +62,7 @@ export default function TasksPage() {
               intensity="sm"
               className="px-5 py-3.5 flex items-center justify-between"
             >
-              <div>
+              <div className="space-y-2">
                 <p className="font-dm text-xs text-primary-text/50">
                   Task Management
                 </p>

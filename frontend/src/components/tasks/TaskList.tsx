@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, SlidersHorizontal } from "lucide-react";
+import { toast } from "sonner";
 import TaskItem from "./TaskItem";
 import GlassCard from "@/components/ui/GlassCard";
-import { useTasks } from "@/hooks/useTasks";
-import type { TaskFilters, Priority } from "@/types";
+import { useTasks, useDeleteTask } from "@/hooks/useTasks";
+import type { Task, TaskFilters, Priority } from "@/types";
 import { cn } from "@/lib/utils";
 
 const statusTabs = [
@@ -33,6 +34,8 @@ export default function TaskList() {
   });
   const [search, setSearch] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [pendingDeletionIds, setPendingDeletionIds] = useState<Set<string>>(new Set());
+  const deletionTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const activeFilters: TaskFilters = {
     ...filters,
@@ -40,7 +43,50 @@ export default function TaskList() {
   };
 
   const { data, isLoading, isError } = useTasks(activeFilters);
-  const tasks = data?.data ?? [];
+  const deleteTask = useDeleteTask();
+  const allTasks = data?.data ?? [];
+  const tasks = allTasks.filter((t) => !pendingDeletionIds.has(t.id));
+
+  const handleDeleteRequest = (task: Task) => {
+    setPendingDeletionIds((prev) => new Set([...prev, task.id]));
+
+    const timerId = setTimeout(async () => {
+      try {
+        await deleteTask.mutateAsync(task.id);
+      } catch {
+        // restore on failure
+        setPendingDeletionIds((prev) => {
+          const next = new Set(prev);
+          next.delete(task.id);
+          return next;
+        });
+        toast.error("Failed to delete task");
+      }
+      deletionTimers.current.delete(task.id);
+      toast.dismiss(`delete-${task.id}`);
+    }, 10000);
+
+    deletionTimers.current.set(task.id, timerId);
+
+    toast(`Deleted "${task.title}"`, {
+      id: `delete-${task.id}`,
+      duration: 10000,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          const tid = deletionTimers.current.get(task.id);
+          if (tid) clearTimeout(tid);
+          deletionTimers.current.delete(task.id);
+          setPendingDeletionIds((prev) => {
+            const next = new Set(prev);
+            next.delete(task.id);
+            return next;
+          });
+          toast.dismiss(`delete-${task.id}`);
+        },
+      },
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -172,7 +218,7 @@ export default function TaskList() {
                 exit={{ opacity: 0, x: 24, scale: 0.95, height: 0, marginBottom: 0 }}
                 transition={{ type: "spring", stiffness: 350, damping: 26 }}
               >
-                <TaskItem task={task} />
+                <TaskItem task={task} onDeleteRequest={handleDeleteRequest} />
               </motion.div>
             ))}
         </AnimatePresence>
