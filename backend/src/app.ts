@@ -9,9 +9,17 @@ import { errorHandler } from "./middlewares/errorHandler";
 const app = express();
 
 // CORS
+const rawOrigin = process.env.CORS_ORIGIN ?? "";
+const allowedOrigins = rawOrigin.split(",").map((o) => o.trim()).filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN,
+    origin: (origin, callback) => {
+      // Allow server-to-server requests (no origin header)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      callback(new Error(`CORS: origin '${origin}' not allowed`));
+    },
     credentials: true,
   })
 );
