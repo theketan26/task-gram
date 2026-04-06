@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next";
 import QueryProvider from "@/components/providers/QueryProvider";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({
             }}
           />
         </QueryProvider>
+        <Analytics />
       </body>
     </html>
   );
